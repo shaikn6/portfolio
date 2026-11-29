@@ -16,11 +16,11 @@ const SKILL_BLOCKS = [
   },
   {
     title: 'RAG Pipelines',
-    tags: ['LangChain', 'Embeddings', 'Pinecone', 'FAISS', 'OpenSearch', 'BM25 Hybrid Search', 'Reranking', 'HyDE', 'Corrective RAG', 'Semantic Caching'],
+    tags: ['LangChain', 'Embeddings', 'Pinecone', 'FAISS', 'BM25 Hybrid Search', 'Reranking', 'HyDE', 'Corrective RAG', 'Semantic Caching'],
   },
   {
-    title: 'AWS',
-    tags: ['Bedrock', 'SageMaker', 'Lambda', 'S3', 'Glue', 'Redshift', 'EKS', 'IAM', 'CloudWatch', 'VPC'],
+    title: 'AWS & Azure',
+    tags: ['SageMaker', 'Lambda', 'S3', 'Glue', 'Redshift', 'EKS', 'IAM', 'CloudWatch', 'VPC', 'Azure Data Factory', 'Databricks', 'Synapse', 'Azure DevOps'],
   },
   {
     title: 'Evaluation & Safety',
@@ -28,11 +28,11 @@ const SKILL_BLOCKS = [
   },
   {
     title: 'MLOps & Data',
-    tags: ['Databricks', 'MLflow', 'Airflow', 'Kafka', 'FastAPI', 'Docker', 'Kubernetes', 'Terraform', 'ArgoCD', 'GitHub Actions', 'n8n'],
+    tags: ['Databricks', 'MLflow', 'Airflow', 'Kafka', 'FastAPI', 'Docker', 'Kubernetes', 'Terraform', 'ArgoCD', 'GitHub Actions'],
   },
   {
     title: 'Fintech & Languages',
-    tags: ['Credit-Risk Modeling', 'ECOA Fair Lending', 'Regulatory Compliance', 'SHAP', 'Python', 'Go', 'SQL'],
+    tags: ['Credit-Risk Modeling', 'BSA/AML', 'KYC', 'SR 11-7 Model Risk', 'RTP / FedNow', 'Fraud Detection', 'Drift Monitoring', 'ECOA Fair Lending', 'Regulatory Compliance', 'SHAP', 'Python', 'Go', 'SQL', 'TypeScript'],
   },
 ]
 

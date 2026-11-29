@@ -1,7 +1,7 @@
 import ScrollReveal from './ScrollReveal'
 import styles from './Experience.module.css'
 
-// Results lead each line. Employers and locations are left out on purpose.
+// Results lead each line, with employers named.
 const EXPERIENCE = [
   {
     period: 'Aug 2026 – Present',
@@ -20,7 +20,7 @@ const EXPERIENCE = [
     current: false,
     etype: 'Contract',
     role: 'ML Platform Engineer',
-    company: 'Regulated credit union',
+    company: 'Wright-Patt Credit Union · Fairborn, OH',
     bullets: [
       'Deployment failures down 85% in 60 days: founded the AWS ML platform (SageMaker endpoints and Pipelines, MLflow registry with gated promotion and automated rollback, per-environment VPC isolation).',
       'One governed path for the IT team to ship GenAI features: built the internal GenAI gateway (Claude, OpenAI, Ollama) with evaluation guardrails, cost controls and RAGAS grounding checks.',
@@ -33,7 +33,7 @@ const EXPERIENCE = [
     current: false,
     etype: 'Contract',
     role: 'Machine Learning Engineer',
-    company: 'Regulated credit union',
+    company: 'Day Air Credit Union · Kettering, OH',
     bullets: [
       'Policy research cut from about two hours to under 20 minutes per question: built a RAG system over 500+ internal policy and regulatory documents (LangChain, vector search, Claude).',
       'Sub-200 ms p99: fine-tuned a 14-class BERT intent classifier that fixed support-request misrouting, served on FastAPI.',
@@ -47,7 +47,7 @@ const EXPERIENCE = [
     current: false,
     etype: 'Full-time',
     role: 'Senior Data Engineer',
-    company: 'IT services firm (financial-services client)',
+    company: 'Cognizant · Financial-services client',
     bullets: [
       'Query runtime down 60%: led an Oracle 11g to Amazon Redshift migration, rebuilding stored procedures as Airflow DAGs.',
       'A silent upstream corruption in financial reports caught: built production ETL/ELT pipelines with multi-stage validation; promoted from Associate to Senior.',
