@@ -30,7 +30,7 @@
 }
 
 .metric:hover {
-  background: rgba(200, 176, 138, 0.035);
+  background: var(--accent-wash);
 }
 
 .index {
@@ -39,19 +39,19 @@
   right: 20px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--color-faint);
+  color: var(--color-muted-text);
   letter-spacing: 0.05em;
 }
 
 .icon {
-  color: var(--color-accent3);
+  color: var(--color-accent2);
   margin-bottom: 22px;
-  opacity: 0.85;
+  opacity: 1;
   transition: color var(--dur), transform var(--dur);
 }
 
 .metric:hover .icon {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   transform: translateY(-2px);
 }
 
@@ -59,7 +59,7 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 2.6rem;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   letter-spacing: -0.03em;
   line-height: 1;
   margin-bottom: 10px;
@@ -70,7 +70,7 @@
   font-size: 0.76rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-muted-text);
 }
 
 @media (max-width: 768px) {

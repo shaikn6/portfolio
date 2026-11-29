@@ -1,7 +1,27 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- Build-time evidence data (`scripts/build-evidence.mjs`): merged upstream pull requests, research pull request
+  states, Hugging Face Space status and the public repository count, read from public APIs before every build.
+  The build fails on an API error, zero pull requests or a count below the committed snapshot.
+- Sections driven by that data: a filterable merged-upstream timeline, an honest-results explorer, a live Spaces
+  gallery with click-to-load demos, a simulated walk through the llm-gateway request path, published security
+  advisories, and lab work with research in progress.
+- Light theme that follows the system setting.
+
 ### Changed
+- Headline is "Generative AI / LLM Engineer · Agentic AI · FinTech". The hero names the DBA in Applied AI at
+  Belhaven University as in progress, and drops the work-authorization line and the employer-results sentence.
+- Pull request and repository counts come from the evidence data, including the page description.
+- Project cards use the figures in each repository README today (llm-gateway 476 tests at 100% line coverage,
+  llm-safety-auditor 645 tests, readme-truth 76 discrepancies across 18 of 22 repositories).
+- Certifications list the five on the résumé. The social image no longer carries a pull request count.
+
+### Removed
+- The three.js hero scene, particle background, Lenis, GSAP and Framer Motion, to keep the first load fast.
+
+### Changed (earlier)
 - Email and phone are not in the repository or the page. The contact section reveals them after a
   server-checked "select all the ..." puzzle (`api/contact.ts`), replacing the client-side maths question
   whose answer was readable in the page script.

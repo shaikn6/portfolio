@@ -1,0 +1,170 @@
+{
+  "prKinds": {
+    "crewAIInc/crewAI#8061": "code",
+    "WingedGuardian/GENesis-AGI#2960": "code",
+    "cosmicstack-labs/mercury-agent#309": "code",
+    "suguobin2021/backtest-integrity-guard#33": "code",
+    "jiegui2025/hwspec#75": "code"
+  },
+  "spaces": [
+    "llm-safety-auditor",
+    "fin-lora-attack-demo",
+    "lethe-agent-memory",
+    "rag-compliance-intelligence-demo",
+    "agent-autopsy-demo",
+    "ml-fairness-audit-demo",
+    "nano-finbert-demo",
+    "timesfm-forecaster"
+  ],
+  "labPrs": [
+    {
+      "repo": "justinkay/coda",
+      "number": 19
+    },
+    {
+      "repo": "justinkay/coda",
+      "number": 20
+    },
+    {
+      "repo": "tidalove/molmo2fish",
+      "number": 3
+    },
+    {
+      "repo": "inquire-benchmark/INQUIRE",
+      "number": 8
+    },
+    {
+      "repo": "OSU-NLP-Group/HippoRAG",
+      "number": 199
+    },
+    {
+      "repo": "kastle-lab/kastle-drawbridge",
+      "number": 66
+    },
+    {
+      "repo": "ulab-uiuc/LLMRouter",
+      "number": 208
+    },
+    {
+      "repo": "ulab-uiuc/LLMRouter",
+      "number": 209
+    },
+    {
+      "repo": "embeddings-benchmark/mteb",
+      "number": 6029
+    },
+    {
+      "repo": "embeddings-benchmark/mteb",
+      "number": 6030
+    },
+    {
+      "repo": "embeddings-benchmark/mteb",
+      "number": 6031
+    },
+    {
+      "repo": "embeddings-benchmark/mteb",
+      "number": 6032
+    }
+  ],
+  "advisories": [
+    {
+      "project": "femto/minion",
+      "url": "https://github.com/femto/minion/security/advisories/GHSA-m5v3-6ccr-cfgx",
+      "finding": "A sandbox bypass. Python's str.format() reached private attributes inside an AI-agent code executor. Fixed in 0.1.22",
+      "severity": "Low",
+      "published": "2026-10-10"
+    },
+    {
+      "project": "yaroslaff/evalidate",
+      "url": "https://github.com/yaroslaff/evalidate/security/advisories/GHSA-qjv2-hm6m-46vp",
+      "finding": "The same bug class in a standalone safe-eval library. Fixed in 2.1.5",
+      "severity": "Low",
+      "published": "2026-10-26"
+    },
+    {
+      "project": "Zipstack/unstract",
+      "url": "https://github.com/Zipstack/unstract/security/advisories/GHSA-ccvf-g5c7-hvqh",
+      "finding": "An unauthenticated runner API could start any container through the mounted Docker socket. Fixed in 0.203.0",
+      "severity": "Critical",
+      "published": "2026-11-06"
+    },
+    {
+      "project": "theopenco/llmgateway",
+      "url": "https://github.com/theopenco/llmgateway/security/advisories/GHSA-f7xp-798c-mghg",
+      "finding": "The session signing secret fell back to a committed default. This is a different project from my own llm-gateway",
+      "severity": "High",
+      "published": "2026-11-10"
+    }
+  ],
+  "damie": {
+    "repo": "https://github.com/shaikn6/damie-unet",
+    "setup": "Width-16 U-Net with 0.5M parameters, DAMIE test split of 20 images, checkpoint chosen on validation and scored on test once",
+    "rows": [
+      {
+        "run": "seed 0, 100 epochs",
+        "iou": "0.9607",
+        "f1": "0.9800",
+        "precision": "0.9848",
+        "recall": "0.9752",
+        "accuracy": "99.05%"
+      },
+      {
+        "run": "seeds 0-2, mean ± std",
+        "iou": "0.9555 ± 0.0053",
+        "f1": "0.9772 ± 0.0028",
+        "precision": "0.9853 ± 0.0015",
+        "recall": "0.9693 ± 0.0053",
+        "accuracy": "98.92% ± 0.13"
+      }
+    ],
+    "caveat": "Not a reproduction. It is a lighter variant trained on 20 test images with three seeds, so differences of about 0.01 are noise. The gap to the paper's row should not be read as a finding about the paper's model."
+  },
+  "papers": [
+    {
+      "title": "When Vendoring Defeats the Patch: A Cross-Repository Measurement of a Sandbox-Guard Bypass in AI-Agent Code Interpreters",
+      "question": "Does copied code keep a sandbox bypass alive after the upstream fix?"
+    },
+    {
+      "title": "Fragile in Different Ways: How Planted Text Moves Small Financial Sentiment Models Across Five Markets",
+      "question": "How much does appended label-like text move small financial sentiment models, and does it depend on phrasing and model size?"
+    },
+    {
+      "title": "When Is a Complex Credit Model Worth It?: Accuracy, Expected Cost, Calibration and Approval Parity on Four Lending Portfolios",
+      "question": "When does boosting really beat logistic regression for credit default?",
+      "code": "https://github.com/shaikn6/credit-arena"
+    },
+    {
+      "title": "The Weakest Link: Word-Level Attacks on a Confidence-Gated Cascade for Financial Sentiment",
+      "question": "Can a few words silence the cheap gate that decides what reaches the large model?"
+    },
+    {
+      "title": "How Much Does Reinforcement Learning Add to Optimal Execution?: PPO Against Exact Optima, Almgren-Chriss and Tuned Signal Rules in a Linear-Impact Market with an Alpha Signal",
+      "question": "How much of PPO's gain in trade execution comes from the signal, not from learning?",
+      "code": "https://github.com/shaikn6/exec-rl"
+    },
+    {
+      "title": "What Does a Correct Answer Cost?: Energy per Correct Financial-Sentiment Label on a Laptop, and How Much of It Output Length Decides",
+      "question": "How much energy does each correct answer cost, and how much of it is output length?"
+    },
+    {
+      "title": "Do Machine-Learning Collision-Risk Models Catch the Conjunctions That Matter?: A Replication and Extension of the ESA Collision Avoidance Challenge, with a Cost-Based Study of When to Manoeuvre",
+      "question": "Do learned collision-risk models beat simple baselines on the cases that matter?"
+    },
+    {
+      "title": "How Wrong Is Predicted Seabed Depth Where No Ship Has Been?: Whole-Basin Transfer Errors and the Coverage of Uncertainty Intervals for Gravity-Based Bathymetry, with a Survey of Consequences",
+      "question": "How large are depth errors in whole basins with no soundings, and do the intervals cover them?"
+    },
+    {
+      "title": "How Far Can You Blur a Location?: Privacy Masking and the Stability of a Satellite-Based Flood-Risk Score: a Variogram-Based Benchmark",
+      "question": "How far can a location be masked before a flood-risk score changes?"
+    },
+    {
+      "title": "Where Can a Gift-Card Scam Be Stopped?: A Stage-by-Stage Evidence Map, Fifteen Years of Complaint Data, and an Early-Detection Test on Real Robocalls",
+      "question": "At which stage can a gift-card scam be stopped, and can it be detected early in a call?"
+    },
+    {
+      "title": "Who Wrote This, and Who Gets Blamed?: Divergence Limits, Rewording, and False Accusations When Tracing Text to the Language Model That Produced It",
+      "question": "When does tracing text to its source model falsely accuse humans or unseen models?"
+    }
+  ]
+}

@@ -3,15 +3,15 @@ export default function Footer() {
     <footer style={{
       textAlign: 'center',
       padding: '28px 48px',
-      borderTop: '1px solid rgba(255,255,255,0.07)',
+      borderTop: '1px solid var(--color-border2)',
       fontFamily: 'var(--font-mono)',
       fontSize: '0.7rem',
-      color: 'rgba(226,232,240,0.5)',
+      color: 'var(--color-muted-text)',
       letterSpacing: '0.06em',
       position: 'relative',
       zIndex: 2,
     }}>
-      © 2026 Nagizaaz Shaik · Generative AI · Fintech · LLM & RAG Systems
+      © 2026 Nagizaaz Shaik · Generative AI / LLM Engineer · Agentic AI · FinTech
     </footer>
   )
 }

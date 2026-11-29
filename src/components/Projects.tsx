@@ -11,7 +11,7 @@ function ProjectCard({ project, delay, featured }: { project: Project; delay: nu
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLElement>) => {
     const el = cardRef.current
-    if (!el) return
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const clientX = e.clientX
     const clientY = e.clientY
     if (rafRef.current !== null) return
@@ -86,7 +86,7 @@ export default function Projects() {
         <ScrollReveal delay={0.08}>
           <p className={styles.sectionSub}>
             Fintech LLM systems, agents and credit risk first, then evaluation, computer vision and reinforcement learning.
-            Each card leads with its result; every number comes from the linked repository.
+            Each card leads with its result. Every number comes from the linked repository.
           </p>
         </ScrollReveal>
 

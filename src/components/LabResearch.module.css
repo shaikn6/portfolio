@@ -1,0 +1,20 @@
+.section { composes:section from './EvidenceSection.module.css'; }
+.tag { composes:tag from './EvidenceSection.module.css'; }
+.heading { composes:heading from './EvidenceSection.module.css'; }
+.sub { composes:sub from './EvidenceSection.module.css'; }
+.card { composes:card from './EvidenceSection.module.css'; }
+.pill { composes:pill from './EvidenceSection.module.css'; }
+.table { composes:table from './EvidenceSection.module.css'; }
+.setup { color:var(--color-muted-text); margin:20px 0; }
+.caveatLabel { font-family:var(--font-mono); font-size:.75rem; color:var(--color-accent-text); margin-top:24px; }
+.part { margin-top:64px; }
+.prs { list-style:none; }
+.prs li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto; gap:20px; align-items:start; border-bottom:1px solid var(--color-border); padding:20px 0; }
+.repo { font-family:var(--font-mono); font-size:.8rem; color:var(--color-muted-text); }
+.papers { padding-left:28px; }
+.papers li { padding:20px 0 24px 12px; border-bottom:1px solid var(--color-border); }
+.papers li::marker { color:var(--color-accent-text); font-family:var(--font-mono); }
+.papers em { font-family:var(--font-display); font-size:1.3rem; color:var(--color-ink); }
+.papers p { margin:12px 0; color:var(--color-muted-text); }
+.papers a { margin-left:16px; }
+@media(max-width:640px) { .prs li { grid-template-columns:minmax(0,1fr) auto; gap:8px; } .prs li a { grid-column:1; grid-row:2; } .prs li > span:last-child { grid-column:2; grid-row:1; } }

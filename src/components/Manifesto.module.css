@@ -1,13 +1,11 @@
 .section {
-  min-height: 180vh;
+  padding: var(--space-section) 0;
   position: relative;
   z-index: 2;
 }
 
 .sticky {
-  position: sticky;
-  top: 0;
-  min-height: 100vh;
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -21,7 +19,7 @@
   font-size: 0.873rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--color-accent3);
+  color: var(--color-accent2);
   margin-bottom: 34px;
 }
 
@@ -37,10 +35,12 @@
 
 .word {
   display: inline-block;
-  will-change: opacity, transform;
+  transition: opacity 500ms var(--ease) var(--word-delay), transform 500ms var(--ease) var(--word-delay);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .section { min-height: auto; }
   .word { opacity: 1 !important; transform: none !important; }
 }
+
+:global([data-pending]) .word { opacity:0; transform:translateY(8px); }

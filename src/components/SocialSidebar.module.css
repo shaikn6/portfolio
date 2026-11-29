@@ -10,7 +10,7 @@
 }
 
 .link {
-  color: var(--color-muted);
+  color: var(--color-muted-text);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -19,7 +19,7 @@
 }
 
 .link:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   transform: translateY(-3px);
 }
 

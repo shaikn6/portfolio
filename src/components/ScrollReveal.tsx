@@ -1,25 +1,21 @@
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-
-interface ScrollRevealProps {
-  children: React.ReactNode
-  delay?: number
-  className?: string
-}
-
-export default function ScrollReveal({ children, delay = 0, className }: ScrollRevealProps) {
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useReducedMotion } from '../hooks/useReducedMotion'
+import styles from './ScrollReveal.module.css'
+export default function ScrollReveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '0px 0px -60px 0px' })
-
-  return (
-    <motion.div
-      ref={ref}
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay }}
-    >
-      {children}
-    </motion.div>
-  )
+  const reduced = useReducedMotion()
+  useEffect(() => {
+    const node = ref.current
+    if (!node || reduced || typeof IntersectionObserver === 'undefined') return
+    node.dataset.pending = 'true'
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        delete node.dataset.pending
+        observer.disconnect()
+      }
+    }, { threshold: 0.05 })
+    observer.observe(node)
+    return () => { observer.disconnect(); delete node.dataset.pending }
+  }, [reduced])
+  return <div ref={ref} className={`${styles.reveal} ${className}`} style={{ '--reveal-delay': `${delay}s` } as CSSProperties}>{children}</div>
 }

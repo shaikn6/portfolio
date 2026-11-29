@@ -1,47 +1,10 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import type { CSSProperties } from 'react'
+import ScrollReveal from './ScrollReveal'
 import styles from './Manifesto.module.css'
-
-const LINE =
-  'I build LLM and ML systems for regulated fintech that hold up when measured: governed LLM gateways, compliance RAG, credit-risk models, and evaluations that find the failure first.'
-
-const WORDS = LINE.split(' ')
-
-function Word({ children, range, progress }: { children: string; range: [number, number]; progress: MotionValue<number> }) {
-  // Dim floor kept readable (≥3:1 contrast for large text) so the scroll-reveal
-  // still pops but passes WCAG color-contrast.
-  const opacity = useTransform(progress, range, [0.42, 1])
-  const y = useTransform(progress, range, [8, 0])
-  return (
-    <motion.span className={styles.word} style={{ opacity, y }}>
-      {children}&nbsp;
-    </motion.span>
-  )
-}
-
+const LINE = 'I build LLM and ML systems for regulated fintech that hold up when measured: governed LLM gateways, compliance RAG, credit-risk models, and evaluations that find the failure first.'
 export default function Manifesto() {
-  const ref = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 0.85', 'start 0.15'],
-  })
-
-  return (
-    <section ref={ref} className={styles.section}>
-      <div className={styles.sticky}>
-        <p className={styles.eyebrow}>What I do</p>
-        <h2 className={styles.line}>
-          {WORDS.map((w, i) => {
-            const start = i / WORDS.length
-            const end = start + 1 / WORDS.length
-            return (
-              <Word key={i} range={[start, end]} progress={scrollYProgress}>
-                {w}
-              </Word>
-            )
-          })}
-        </h2>
-      </div>
-    </section>
-  )
+  return <section className={styles.section}><div className={styles.sticky}>
+    <p className={styles.eyebrow}>What I do</p>
+    <ScrollReveal><h2 className={styles.line}>{LINE.split(' ').map((word, i) => <span className={styles.word} key={i} style={{ '--word-delay': `${Math.min(i, 15) * 20}ms` } as CSSProperties}>{word} </span>)}</h2></ScrollReveal>
+  </div></section>
 }

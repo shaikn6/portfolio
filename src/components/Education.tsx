@@ -5,7 +5,7 @@ const EDUCATION = [
   {
     degree: 'Doctor of Business Administration (DBA), Applied AI',
     school: 'Belhaven University',
-    meta: 'Aug 2026 – Present · GPA 4.0 / 4.0 · Research: AI-agent security and LLM robustness',
+    meta: 'Aug 2026 – Present · GPA 4.0 / 4.0 · Research: LLM security, agent reliability and adversarial robustness',
   },
   {
     degree: 'M.S. Computer Science',
@@ -22,7 +22,9 @@ const EDUCATION = [
 const CERTS = [
   { badge: 'AWS', cls: styles.cAws, name: 'AWS Certified Machine Learning – Specialty' },
   { badge: 'AWS', cls: styles.cAws, name: 'AWS Certified Data Engineer – Associate' },
-  { badge: 'GCP', cls: styles.cGcp, name: 'GCP Professional Data Engineer' },
+  { badge: 'GCP', cls: styles.cGcp, name: 'Google Cloud Professional Data Engineer' },
+  { badge: 'SNOW', cls: styles.cSnow, name: 'Snowflake SnowPro Advanced Data Engineer' },
+  { badge: 'dbt', cls: styles.cDbt, name: 'dbt Analytics Engineering' },
 ]
 
 export default function Education() {
