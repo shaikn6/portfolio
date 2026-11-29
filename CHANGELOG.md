@@ -5,7 +5,8 @@
 - Email and phone are not in the repository or the page. The contact section reveals them after a
   server-checked "select all the ..." puzzle (`api/contact.ts`), replacing the client-side maths question
   whose answer was readable in the page script.
-- The résumé download is removed until a new résumé is added.
+- New two-page résumé added for download. Its header reads "contact via nagizaaz.vercel.app": no phone,
+  email or work-authorization line, and no mailto link inside the file.
 
 ## [2.2.0] - 2026-10-31
 ### Changed
