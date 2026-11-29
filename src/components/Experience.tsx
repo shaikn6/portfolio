@@ -18,7 +18,7 @@ const EXPERIENCE = [
   {
     period: 'Jul 2025 – Jun 2026',
     current: false,
-    etype: 'Contract',
+    etype: '',
     role: 'ML Platform Engineer',
     company: 'Wright-Patt Credit Union · Fairborn, OH',
     bullets: [
@@ -31,7 +31,7 @@ const EXPERIENCE = [
   {
     period: 'Jul 2024 – Jun 2025',
     current: false,
-    etype: 'Contract',
+    etype: '',
     role: 'Machine Learning Engineer',
     company: 'Day Air Credit Union · Kettering, OH',
     bullets: [
@@ -57,7 +57,7 @@ const EXPERIENCE = [
   {
     period: 'Jan 2019 – Oct 2019',
     current: false,
-    etype: 'Internship',
+    etype: '',
     role: 'Python Intern',
     company: 'Uber',
     bullets: [
@@ -89,7 +89,7 @@ export default function Experience() {
                   )}
                 </div>
                 <div>
-                  <div className={styles.role}>{exp.role} <span className={styles.etype}>· {exp.etype}</span></div>
+                  <div className={styles.role}>{exp.role}{exp.etype && <span className={styles.etype}> · {exp.etype}</span>}</div>
                   <div className={styles.company}>{exp.company}</div>
                   <ul className={styles.bullets}>
                     {exp.bullets.map(b => <li key={b}>{b}</li>)}
