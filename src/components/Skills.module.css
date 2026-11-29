@@ -1,0 +1,208 @@
+.section {
+  position: relative;
+  background: var(--color-bg2);
+  overflow: hidden;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(200, 176, 138, 0.25), transparent);
+  z-index: 1;
+}
+
+/* ── Haikei-style organic blob field — atmospheric depth, no texture library ──
+   Plain blurred divs, not an animated SVG feGaussianBlur filter: Safari doesn't
+   GPU-accelerate SVG filter primitives, so an always-running animated one there
+   is a continuous main-thread cost. CSS filter: blur() on a transform-animated
+   div stays on the compositor instead. */
+.blobField {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.blobA,
+.blobB {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.blobA {
+  top: 8%;
+  left: 4%;
+  width: 420px;
+  height: 380px;
+  background: var(--color-accent);
+  opacity: 0.09;
+  animation: blobDriftA 26s ease-in-out infinite;
+}
+
+.blobB {
+  bottom: 6%;
+  right: 8%;
+  width: 460px;
+  height: 400px;
+  background: var(--color-accent3);
+  opacity: 0.07;
+  animation: blobDriftB 32s ease-in-out infinite;
+}
+
+@keyframes blobDriftA {
+  0%, 100% { transform: translateZ(0) translate(0, 0) scale(1); }
+  50%      { transform: translateZ(0) translate(-30px, 25px) scale(1.06); }
+}
+@keyframes blobDriftB {
+  0%, 100% { transform: translateZ(0) translate(0, 0) scale(1); }
+  50%      { transform: translateZ(0) translate(25px, -20px) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blobA, .blobB { animation: none; }
+}
+
+.wrap {
+  position: relative;
+  z-index: 2;
+
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--space-section) 48px;
+}
+
+.sectionTag {
+  font-family: var(--font-mono);
+  font-size: 0.767rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sectionTag::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, rgba(200, 176, 138, 0.4), transparent);
+  max-width: 100px;
+}
+
+.sectionH {
+  font-family: var(--font-serif);
+  font-size: var(--text-h2);
+  margin-bottom: 8px;
+  letter-spacing: -0.015em;
+  background: linear-gradient(120deg, var(--color-ink) 0%, var(--color-accent3) 50%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sectionSub {
+  color: var(--color-muted);
+  max-width: 660px;
+  margin-bottom: 52px;
+  font-size: 1.13rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.block {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--color-border2);
+  border-radius: var(--radius);
+  padding: 22px;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  transition: border-color var(--dur), transform var(--dur), background var(--dur);
+}
+
+.block:hover {
+  border-color: rgba(200, 176, 138, 0.28);
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.022));
+}
+
+.blockTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.802rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border2);
+}
+
+.blockIndex {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-faint);
+  letter-spacing: 0;
+}
+
+.tags {
+  display: flex;
+  flex-direction: column;
+}
+
+.tag {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 7px 0 7px 16px;
+  color: var(--color-muted);
+  border-bottom: 1px solid rgba(240, 236, 228, 0.055);
+  transition: color var(--dur), padding-left var(--dur), border-color var(--dur);
+}
+
+.tag:last-child {
+  border-bottom: none;
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5px;
+  height: 1px;
+  background: var(--color-faint);
+  transition: width var(--dur), background var(--dur);
+}
+
+.tag:hover {
+  color: var(--color-accent2);
+  padding-left: 20px;
+  border-color: rgba(200, 176, 138, 0.18);
+}
+
+.tag:hover::before {
+  width: 9px;
+  background: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .wrap { padding: 64px 20px; }
+}

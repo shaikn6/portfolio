@@ -1,0 +1,117 @@
+@import './tokens.css';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 17px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── Plain Apple-white canvas ── */
+.bg-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--color-bg);
+}
+
+/* ── Dark editorial surface ── */
+.glass {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  position: relative;
+}
+.glass-hover { transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur); }
+.glass-hover:hover { transform: translateY(-6px); border-color: var(--color-accent); background: var(--color-surface2); }
+
+/* ── GSAP reveal base (JS animates to visible) ── */
+.reveal { opacity: 0; transform: translateY(40px); will-change: opacity, transform; }
+
+/* ── Custom cursor ── */
+@media (hover: hover) and (pointer: fine) {
+  * { cursor: none !important; }
+  .cursor-dot, .cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none;
+    border-radius: 50%; transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+  }
+  .cursor-dot { width: 6px; height: 6px; background: #fff; }
+  .cursor-ring {
+    width: 38px; height: 38px; border: 1px solid rgba(255,255,255,0.6);
+    transition: width 0.3s var(--ease), height 0.3s var(--ease), background 0.3s var(--ease);
+  }
+  .cursor-ring.hovering { width: 64px; height: 64px; background: rgba(255,255,255,0.1); }
+}
+
+/* Scroll progress bar — filled via JS */
+#scroll-bar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 0%;
+  background: linear-gradient(to bottom, var(--color-accent), var(--color-accent2));
+  z-index: 1000;
+  transition: height 80ms linear;
+}
+
+/* Apple is clean — no grain/grid textures */
+.bg-grain { display: none; }
+
+/* Faint grid overlay */
+.bg-grid { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ── Elevation pass: designed focus, selection, anchor offset, link underline ── */
+html { scroll-padding-top: 84px; }
+
+::selection {
+  background: rgba(200, 176, 138, 0.25);
+  color: #f0ece4;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+  border-radius: 8px;
+}
+
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* Animated inline-link underline (opt-in via .link-underline) */
+.link-underline { position: relative; text-decoration: none; }
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after { transform: scaleX(1); }

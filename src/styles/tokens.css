@@ -1,0 +1,46 @@
+:root {
+  /* ── Cinematic dark luxury — warm near-black, off-white ink, restrained gold ── */
+  --color-bg:       #0a0a0b;
+  --color-bg2:      #101012;
+  --color-bg3:      #16161a;
+  --color-ink:      #f0ece4;   /* warm off-white */
+  --color-text:     #e8e3d9;
+  --color-muted:    #9a948a;   /* warm gray */
+  --color-faint:    #6b665e;
+
+  --color-accent:   #c8b08a;   /* muted champagne gold */
+  --color-accent2:  #d9c4a0;
+  --color-accent3:  #b59b73;
+
+  /* surfaces */
+  --color-surface:  rgba(255, 255, 255, 0.028);
+  --color-surface2: rgba(255, 255, 255, 0.05);
+  --color-border:   rgba(240, 236, 228, 0.12);
+  --color-border2:  rgba(240, 236, 228, 0.08);
+  --glass:          rgba(255, 255, 255, 0.03);
+  --glass-2:        rgba(255, 255, 255, 0.05);
+  --glass-border:   rgba(240, 236, 228, 0.14);
+
+  /* ── Typography: editorial serif display + clean grotesque body ── */
+  --font-display: 'Fraunces Variable', 'Times New Roman', serif;
+  --font-serif:   'Fraunces Variable', Georgia, serif;
+  --font-sans:    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  --text-hero:   clamp(3.4rem, 11vw, 11rem);
+  --text-h2:     clamp(2.6rem, 6.5vw, 5.4rem);
+  --text-base:   1.0625rem;
+
+  /* ── Spacing ── */
+  --space-section: clamp(5rem, 8vw, 8.5rem);
+  --radius:        4px;
+  --radius-lg:     8px;
+
+  /* ── Motion (slow, cinematic) ── */
+  --dur:  650ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-card:  0 30px 80px -30px rgba(0, 0, 0, 0.8);
+  --shadow-lift:  0 40px 100px -30px rgba(0, 0, 0, 0.9);
+  --glow:         none;
+}
