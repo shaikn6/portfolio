@@ -24,6 +24,7 @@ export default function Hero() {
   const ref = useRef<HTMLElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
 
+  const m1 = useMagnetic<HTMLAnchorElement>(0.4)
   const m2 = useMagnetic<HTMLAnchorElement>(0.4)
   const m3 = useMagnetic<HTMLAnchorElement>(0.4)
 
@@ -95,6 +96,9 @@ export default function Hero() {
         </p>
 
         <div className={`${styles.ctas} ${styles.up}`} style={{ animationDelay: '0.6s' }}>
+          <a ref={m1} href="/Nagizaaz_Shaik_Resume.pdf" download className={styles.cta}>
+            <span>Download résumé</span><span className={styles.arrow}>→</span>
+          </a>
           <a ref={m2} href="#projects" className={styles.cta}>
             <span>Selected work</span><span className={styles.arrow}>→</span>
           </a>
