@@ -83,7 +83,7 @@ export default function Contact() {
           <div className={styles.box}>
             <div className={styles.sectionTag}>Contact</div>
             <h2 className={styles.heading}>Let's build something.</h2>
-            <p className={styles.sub}>GenAI · Fintech · LLM &amp; RAG · AWS.</p>
+            <p className={styles.sub}>Generative AI / LLM Engineer · Agentic AI · FinTech</p>
 
             {details ? (
               <div className={styles.links}>

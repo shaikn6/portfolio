@@ -1,0 +1,7 @@
+.section { composes:section from './EvidenceSection.module.css'; }
+.tag { composes:tag from './EvidenceSection.module.css'; }
+.heading { composes:heading from './EvidenceSection.module.css'; }
+.sub { composes:sub from './EvidenceSection.module.css'; }
+.pill { composes:pill from './EvidenceSection.module.css'; }
+.table { composes:table from './EvidenceSection.module.css'; }
+.caption { color:var(--color-muted-text); margin-top:32px; max-width:950px; }

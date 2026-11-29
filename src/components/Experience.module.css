@@ -10,7 +10,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(to right, transparent, rgba(200, 176, 138, 0.25), transparent);
+  background: linear-gradient(to right, transparent, var(--accent-line), transparent);
 }
 
 .wrap {
@@ -24,7 +24,7 @@
   font-size: 0.767rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -35,7 +35,7 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(to right, rgba(200, 176, 138, 0.4), transparent);
+  background: linear-gradient(to right, var(--accent-line), transparent);
   max-width: 100px;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .item.past {
-  opacity: 0.86;
+  opacity: 1;
 }
 
 .item.past:hover {
@@ -102,14 +102,14 @@
 
 .dotCurrent {
   background: var(--color-accent);
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 4px rgba(200, 176, 138, 0.16);
+  border-color: var(--color-accent-text);
+  box-shadow: 0 0 0 4px var(--accent-wash);
 }
 
 .period {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: var(--color-muted);
+  color: var(--color-muted-text);
   letter-spacing: 0.04em;
   padding-top: 3px;
   line-height: 1.5;
@@ -118,9 +118,9 @@
 .current {
   display: inline-block;
   margin-top: 6px;
-  background: rgba(52, 211, 153, 0.12);
-  border: 1px solid rgba(52, 211, 153, 0.3);
-  color: var(--color-green);
+  background: var(--live-wash);
+  border: 1px solid var(--live-wash);
+  color: var(--color-accent2);
   font-size: 0.708rem;
   padding: 2px 8px;
   border-radius: 100px;
@@ -137,7 +137,7 @@
 .company {
   font-family: var(--font-mono);
   font-size: 0.92rem;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   margin-bottom: 14px;
 }
 
@@ -150,7 +150,7 @@
 
 .bullets li {
   font-size: 1.06rem;
-  color: var(--color-muted);
+  color: var(--color-muted-text);
   padding-left: 16px;
   position: relative;
   line-height: 1.6;
@@ -160,7 +160,7 @@
   content: '›';
   position: absolute;
   left: 0;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-weight: 500;
 }
 
@@ -176,6 +176,6 @@
   font-family: var(--font-mono);
   font-size: 0.826rem;
   font-weight: 400;
-  color: var(--color-accent3);
+  color: var(--color-accent2);
   letter-spacing: 0.02em;
 }

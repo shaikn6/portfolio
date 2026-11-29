@@ -25,7 +25,7 @@
   align-items: center;
 }
 .dot {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   font-style: normal;
   font-size: 0.7em;
   margin: 0 clamp(24px, 4vw, 56px);

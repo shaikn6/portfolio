@@ -1,16 +1,5 @@
-import { motion, type Variants } from 'framer-motion'
 import ScrollReveal from './ScrollReveal'
 import styles from './Experience.module.css'
-
-const bulletList: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
-}
-
-const bulletItem: Variants = {
-  hidden: { opacity: 0, x: -10 },
-  show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-}
 
 // Results lead each line. Employers and locations are left out on purpose.
 const EXPERIENCE = [
@@ -21,9 +10,9 @@ const EXPERIENCE = [
     role: 'Doctoral Researcher, Applied AI',
     company: 'Belhaven University',
     bullets: [
-      'Reported a sandbox bypass in an AI-agent code executor through a GitHub security advisory; a downstream project, femto/minion, adopted the fix and credited the report (working paper “When Vendoring Defeats the Patch”).',
-      'Released guard-gap-detector, a read-only static checker with a synthetic corpus, so the finding can be reproduced without third-party code or an exploit.',
-      'A planted label pushes a LoRA-tuned financial model to the attacker’s label on up to 92% of items across five markets, and a 0.8 confidence gate misses 12–51% of one attack’s flips (working paper “Fragile in Different Ways”).',
+      'Reported a sandbox bypass in an AI-agent code executor through a GitHub security advisory with reporter credit. A downstream project, femto/minion, adopted the fix',
+      'Released guard-gap-detector, a read-only static checker that reproduces the finding on a synthetic corpus without third-party code or an exploit',
+      'Measure how planted text moves small financial sentiment models across five markets',
     ],
   },
   {
@@ -101,15 +90,9 @@ export default function Experience() {
                 <div>
                   <div className={styles.role}>{exp.role} <span className={styles.etype}>· {exp.etype}</span></div>
                   <div className={styles.company}>{exp.company}</div>
-                  <motion.ul
-                    className={styles.bullets}
-                    variants={bulletList}
-                    initial="hidden"
-                    whileInView="show"
-                    viewport={{ once: true, margin: '0px 0px -80px 0px' }}
-                  >
-                    {exp.bullets.map((b) => <motion.li key={b} variants={bulletItem}>{b}</motion.li>)}
-                  </motion.ul>
+                  <ul className={styles.bullets}>
+                    {exp.bullets.map(b => <li key={b}>{b}</li>)}
+                  </ul>
                 </div>
               </div>
             </ScrollReveal>

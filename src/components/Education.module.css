@@ -9,7 +9,7 @@
   font-size: 0.767rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -20,7 +20,7 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: linear-gradient(to right, rgba(200, 176, 138, 0.4), transparent);
+  background: linear-gradient(to right, var(--accent-line), transparent);
   max-width: 100px;
 }
 
@@ -46,7 +46,7 @@
   font-size: 0.802rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   margin-bottom: 20px;
 }
 
@@ -65,14 +65,14 @@
 
 .school {
   font-size: 1rem;
-  color: var(--color-muted);
+  color: var(--color-muted-text);
   margin-bottom: 2px;
 }
 
 .meta {
   font-family: var(--font-mono);
   font-size: 0.826rem;
-  color: var(--color-muted);
+  color: var(--color-muted-text);
 }
 
 .certList {
@@ -86,7 +86,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px 16px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  background: linear-gradient(180deg, var(--color-surface2), var(--color-surface));
   border: 1px solid var(--color-border2);
   border-radius: 10px;
   backdrop-filter: blur(10px);
@@ -95,13 +95,13 @@
 }
 
 .certItem:hover {
-  border-color: rgba(200, 176, 138, 0.32);
+  border-color: var(--accent-line);
   transform: translateX(4px);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  background: linear-gradient(180deg, var(--color-surface2), var(--color-surface));
 }
 
 .certBadge {
-  width: 32px;
+  min-width: 40px;
   height: 32px;
   border-radius: 6px;
   display: flex;
@@ -113,8 +113,8 @@
   flex-shrink: 0;
 }
 
-.cAws  { background: rgba(255, 153, 0, 0.15); color: #ff9900; }
-.cGcp  { background: rgba(66, 133, 244, 0.15); color: #4285f4; }
+.cAws  { background: var(--accent-wash); color: var(--color-accent-text); }
+.cGcp  { background: var(--accent-wash); color: var(--color-accent-text); }
 
 .certName {
   font-size: 0.991rem;
@@ -126,3 +126,6 @@
   .wrap { padding: 64px 20px; }
   .grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+.cSnow { background:var(--accent-wash); color:var(--color-accent-text); }
+.cDbt { background:var(--danger-wash); color:var(--danger); }

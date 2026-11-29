@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react'
 import styles from './Nav.module.css'
 
 const LINKS = [
-  { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
+  { href: '#upstream', label: 'Open source' },
+  { href: '#results', label: 'Results' },
+  { href: '#gateway', label: 'Gateway' },
+  { href: '#demos', label: 'Demos' },
+  { href: '#security', label: 'Security' },
   { href: '#research', label: 'Research' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#education', label: 'Education' },
   { href: '#contact', label: 'Contact' },
 ]
 

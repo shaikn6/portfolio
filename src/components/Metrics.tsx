@@ -1,8 +1,9 @@
+import evidence from '../data/evidence.json'
 import styles from './Metrics.module.css'
 
 const METRICS = [
   {
-    num: '23', lbl: 'Public Repositories',
+    num: evidence.publicRepos, lbl: 'Public Repositories',
     icon: (
       <path d="M9 6 4 12l5 6M15 6l5 6-5 6" strokeLinecap="round" strokeLinejoin="round" />
     ),
@@ -23,7 +24,7 @@ const METRICS = [
     ),
   },
   {
-    num: '20', lbl: 'Merged Upstream Pull Requests',
+    num: evidence.merged.count, lbl: 'Merged Upstream Pull Requests',
     icon: (
       <>
         <circle cx="12" cy="9" r="5" />

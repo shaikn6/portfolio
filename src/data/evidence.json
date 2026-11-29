@@ -1,0 +1,408 @@
+{
+  "generatedAt": "2026-11-29T17:20:48.532Z",
+  "stale": false,
+  "merged": {
+    "count": 25,
+    "repoCount": 22,
+    "prs": [
+      {
+        "repo": "cosmicstack-labs/mercury-agent",
+        "number": 309,
+        "title": "fix(bots): keep the fleet budget pause across a restart",
+        "url": "https://github.com/cosmicstack-labs/mercury-agent/pull/309",
+        "summary": "Keep the fleet budget pause across a restart",
+        "merged": "2026-11-29",
+        "kind": "code"
+      },
+      {
+        "repo": "feast-dev/feast",
+        "number": 6995,
+        "title": "docs: Pass the auth config through RepoConfig in the user token samples",
+        "url": "https://github.com/feast-dev/feast/pull/6995",
+        "summary": "Pass the auth config through RepoConfig in the user token samples",
+        "merged": "2026-11-10",
+        "kind": "docs"
+      },
+      {
+        "repo": "feast-dev/feast",
+        "number": 6991,
+        "title": "docs: Import LoggingConfig from feast.feature_logging",
+        "url": "https://github.com/feast-dev/feast/pull/6991",
+        "summary": "Import LoggingConfig from feast.feature_logging",
+        "merged": "2026-11-10",
+        "kind": "docs"
+      },
+      {
+        "repo": "cline/cline",
+        "number": 15559,
+        "title": "docs: fix nonexistent test filename in CONTRIBUTING (diff.test.ts -> file-edit.test.ts)",
+        "url": "https://github.com/cline/cline/pull/15559",
+        "summary": "Fix nonexistent test filename in CONTRIBUTING (diff.test.ts -> file-edit.test.ts)",
+        "merged": "2026-11-09",
+        "kind": "docs"
+      },
+      {
+        "repo": "Tencent/WeKnora",
+        "number": 5178,
+        "title": "docs: fix KnowledgeQAStream example in English client README",
+        "url": "https://github.com/Tencent/WeKnora/pull/5178",
+        "summary": "Fix KnowledgeQAStream example in English client README",
+        "merged": "2026-11-09",
+        "kind": "docs"
+      },
+      {
+        "repo": "mlflow/mlflow",
+        "number": 26634,
+        "title": "docs: use `SpanType.RETRIEVER` in the tracing FAQ",
+        "url": "https://github.com/mlflow/mlflow/pull/26634",
+        "summary": "Use `SpanType.RETRIEVER` in the tracing FAQ",
+        "merged": "2026-10-27",
+        "kind": "docs"
+      },
+      {
+        "repo": "stanfordnlp/dspy",
+        "number": 10608,
+        "title": "docs: fix stale import paths in the deployment and GEPA guides",
+        "url": "https://github.com/stanfordnlp/dspy/pull/10608",
+        "summary": "Fix stale import paths in the deployment and GEPA guides",
+        "merged": "2026-10-26",
+        "kind": "docs"
+      },
+      {
+        "repo": "pressly/goose",
+        "number": 1121,
+        "title": "docs: add missing -env flag to README goose help output",
+        "url": "https://github.com/pressly/goose/pull/1121",
+        "summary": "Add missing -env flag to README goose help output",
+        "merged": "2026-10-25",
+        "kind": "docs"
+      },
+      {
+        "repo": "litestar-org/litestar",
+        "number": 5126,
+        "title": "docs: fix MemoryChannelsBackend import path in channels guide",
+        "url": "https://github.com/litestar-org/litestar/pull/5126",
+        "summary": "Fix MemoryChannelsBackend import path in channels guide",
+        "merged": "2026-10-20",
+        "kind": "docs"
+      },
+      {
+        "repo": "PrefectHQ/prefect",
+        "number": 23367,
+        "title": "docs: import WorkPoolUpdate from client.schemas.actions in ECS guide",
+        "url": "https://github.com/PrefectHQ/prefect/pull/23367",
+        "summary": "Import WorkPoolUpdate from client.schemas.actions in ECS guide",
+        "merged": "2026-10-16",
+        "kind": "docs"
+      },
+      {
+        "repo": "ray-project/ray",
+        "number": 66918,
+        "title": "[Docs] Fix broken samples in the RLlib, Tune scheduler and collective guides",
+        "url": "https://github.com/ray-project/ray/pull/66918",
+        "summary": "Fix broken samples in the RLlib, Tune scheduler and collective guides",
+        "merged": "2026-10-13",
+        "kind": "docs"
+      },
+      {
+        "repo": "crewAIInc/crewAI",
+        "number": 8061,
+        "title": "fix(anthropic): emit LLMCallCompletedEvent for streamed tool calls",
+        "url": "https://github.com/crewAIInc/crewAI/pull/8061",
+        "summary": "Emit LLMCallCompletedEvent for streamed tool calls",
+        "merged": "2026-10-12",
+        "kind": "code"
+      },
+      {
+        "repo": "crewAIInc/crewAI",
+        "number": 8033,
+        "title": "docs: fix RagTool and XMLSearchTool README imports",
+        "url": "https://github.com/crewAIInc/crewAI/pull/8033",
+        "summary": "Fix RagTool and XMLSearchTool README imports",
+        "merged": "2026-10-12",
+        "kind": "docs"
+      },
+      {
+        "repo": "temporalio/sdk-python",
+        "number": 1955,
+        "title": "docs: import ClientConfig from temporalio.envconfig in README",
+        "url": "https://github.com/temporalio/sdk-python/pull/1955",
+        "summary": "Import ClientConfig from temporalio.envconfig in README",
+        "merged": "2026-10-12",
+        "kind": "docs"
+      },
+      {
+        "repo": "WingedGuardian/GENesis-AGI",
+        "number": 2960,
+        "title": "fix(dashboard): refuse to cancel an upload whose stored path is outside the upload dir",
+        "url": "https://github.com/WingedGuardian/GENesis-AGI/pull/2960",
+        "summary": "Refuse to cancel an upload whose stored path is outside the upload dir",
+        "merged": "2026-10-11",
+        "kind": "code"
+      },
+      {
+        "repo": "langroid/langroid",
+        "number": 1209,
+        "title": "docs: fix QdrantDBConfig import in langdb example README",
+        "url": "https://github.com/langroid/langroid/pull/1209",
+        "summary": "Fix QdrantDBConfig import in langdb example README",
+        "merged": "2026-10-10",
+        "kind": "docs"
+      },
+      {
+        "repo": "mlflow/mlflow",
+        "number": 26613,
+        "title": "docs: fix `trace` import in the lightweight tracing SDK guide",
+        "url": "https://github.com/mlflow/mlflow/pull/26613",
+        "summary": "Fix `trace` import in the lightweight tracing SDK guide",
+        "merged": "2026-10-10",
+        "kind": "docs"
+      },
+      {
+        "repo": "jiegui2025/hwspec",
+        "number": 75,
+        "title": "fix(ids): name AMD family 17h model 47h (Cyan Skillfish)",
+        "url": "https://github.com/jiegui2025/hwspec/pull/75",
+        "summary": "Name AMD family 17h model 47h (Cyan Skillfish)",
+        "merged": "2026-10-06",
+        "kind": "code"
+      },
+      {
+        "repo": "pyproj4/pyproj",
+        "number": 1637,
+        "title": "DOC: document None return for late-binding transformers",
+        "url": "https://github.com/pyproj4/pyproj/pull/1637",
+        "summary": "Document None return for late-binding transformers",
+        "merged": "2026-10-06",
+        "kind": "docs"
+      },
+      {
+        "repo": "suguobin2021/backtest-integrity-guard",
+        "number": 33,
+        "title": "fix(cli): report malformed freeze manifests without a traceback",
+        "url": "https://github.com/suguobin2021/backtest-integrity-guard/pull/33",
+        "summary": "Report malformed freeze manifests without a traceback",
+        "merged": "2026-10-06",
+        "kind": "code"
+      },
+      {
+        "repo": "stac-utils/pystac-client",
+        "number": 931,
+        "title": "docs: correct limit parameter default (no client-side 100)",
+        "url": "https://github.com/stac-utils/pystac-client/pull/931",
+        "summary": "Correct limit parameter default (no client-side 100)",
+        "merged": "2026-09-30",
+        "kind": "docs"
+      },
+      {
+        "repo": "stac-utils/pystac",
+        "number": 1803,
+        "title": "docs: reflect that PySTAC writes STAC v1.1.0 by default",
+        "url": "https://github.com/stac-utils/pystac/pull/1803",
+        "summary": "Reflect that PySTAC writes STAC v1.1.0 by default",
+        "merged": "2026-09-29",
+        "kind": "docs"
+      },
+      {
+        "repo": "nazrulworld/fhir.resources",
+        "number": 211,
+        "title": "docs: remove orphaned orjson link target from README",
+        "url": "https://github.com/nazrulworld/fhir.resources/pull/211",
+        "summary": "Remove orphaned orjson link target from README",
+        "merged": "2026-09-14",
+        "kind": "docs"
+      },
+      {
+        "repo": "nipy/nibabel",
+        "number": 1550,
+        "title": "DOC: clarify BrainModelAxis.iter_structures yields a BrainModelAxis",
+        "url": "https://github.com/nipy/nibabel/pull/1550",
+        "summary": "Clarify BrainModelAxis.iter_structures yields a BrainModelAxis",
+        "merged": "2026-09-14",
+        "kind": "docs"
+      },
+      {
+        "repo": "jackc/pgx",
+        "number": 2638,
+        "title": "docs(pgxpool): correct the documented pool_max_conns default",
+        "url": "https://github.com/jackc/pgx/pull/2638",
+        "summary": "Correct the documented pool_max_conns default",
+        "merged": "2026-09-07",
+        "kind": "docs"
+      }
+    ]
+  },
+  "publicRepos": 32,
+  "spaces": [
+    {
+      "name": "llm-safety-auditor",
+      "title": "LLM Safety Auditor",
+      "description": "Red-team any LLM against the OWASP LLM Top 10",
+      "sdk": "docker",
+      "stage": "RUNNING",
+      "url": "https://huggingface.co/spaces/9mark9/llm-safety-auditor",
+      "host": "https://9mark9-llm-safety-auditor.hf.space"
+    },
+    {
+      "name": "fin-lora-attack-demo",
+      "title": "Fin-LoRA Attack Demo",
+      "description": "Plant one sentence, watch a finance LoRA flip its call",
+      "sdk": "gradio",
+      "stage": "RUNNING",
+      "url": "https://huggingface.co/spaces/9mark9/fin-lora-attack-demo",
+      "host": "https://9mark9-fin-lora-attack-demo.hf.space"
+    },
+    {
+      "name": "lethe-agent-memory",
+      "title": "Lethe Agent Memory",
+      "description": "Go agent-memory server with feedback-trained ranking",
+      "sdk": "docker",
+      "stage": "RUNNING",
+      "url": "https://huggingface.co/spaces/9mark9/lethe-agent-memory",
+      "host": "https://9mark9-lethe-agent-memory.hf.space"
+    },
+    {
+      "name": "rag-compliance-intelligence-demo",
+      "title": "RAG Compliance Intelligence",
+      "description": "Cited compliance Q&A over 6 regimes, abstains if unsure",
+      "sdk": "gradio",
+      "stage": "RUNNING",
+      "url": "https://huggingface.co/spaces/9mark9/rag-compliance-intelligence-demo",
+      "host": "https://9mark9-rag-compliance-intelligence-demo.hf.space"
+    },
+    {
+      "name": "agent-autopsy-demo",
+      "title": "Agent Autopsy",
+      "description": "Why did your LLM agent fail? Paste a trace, see the autopsy",
+      "sdk": "gradio",
+      "stage": "RUNNING",
+      "url": "https://huggingface.co/spaces/9mark9/agent-autopsy-demo",
+      "host": "https://9mark9-agent-autopsy-demo.hf.space"
+    },
+    {
+      "name": "ml-fairness-audit-demo",
+      "title": "ML Fairness Audit",
+      "description": "Bias audit: disparate impact & the 4/5ths rule",
+      "sdk": "gradio",
+      "stage": "RUNNING",
+      "url": "https://huggingface.co/spaces/9mark9/ml-fairness-audit-demo",
+      "host": "https://9mark9-ml-fairness-audit-demo.hf.space"
+    },
+    {
+      "name": "nano-finbert-demo",
+      "title": "Financial Sentiment FinBERT (small vs large)",
+      "description": "Financial sentiment: MiniLM 33M vs DeBERTa-large 435M",
+      "sdk": "gradio",
+      "stage": "RUNNING",
+      "url": "https://huggingface.co/spaces/9mark9/nano-finbert-demo",
+      "host": "https://9mark9-nano-finbert-demo.hf.space"
+    },
+    {
+      "name": "timesfm-forecaster",
+      "title": "TimesFM 2.5 Zero-Shot Forecaster",
+      "description": "Paste a series, get a zero-shot forecast. No training.",
+      "sdk": "gradio",
+      "stage": "RUNNING",
+      "url": "https://huggingface.co/spaces/9mark9/timesfm-forecaster",
+      "host": "https://9mark9-timesfm-forecaster.hf.space"
+    }
+  ],
+  "labPrs": [
+    {
+      "repo": "justinkay/coda",
+      "number": 19,
+      "title": "Move the CLI into coda/cli.py so the coda-main entry point works",
+      "url": "https://github.com/justinkay/coda/pull/19",
+      "state": "open",
+      "opened": "2026-11-25"
+    },
+    {
+      "repo": "justinkay/coda",
+      "number": 20,
+      "title": "Add a script to publish the benchmark as a Hugging Face dataset",
+      "url": "https://github.com/justinkay/coda/pull/20",
+      "state": "open",
+      "opened": "2026-11-25"
+    },
+    {
+      "repo": "tidalove/molmo2fish",
+      "number": 3,
+      "title": "Add pycocotools to install dependencies",
+      "url": "https://github.com/tidalove/molmo2fish/pull/3",
+      "state": "open",
+      "opened": "2026-11-14"
+    },
+    {
+      "repo": "inquire-benchmark/INQUIRE",
+      "number": 8,
+      "title": "Make eval_rerank_with_clip.py runnable on CPU and macOS",
+      "url": "https://github.com/inquire-benchmark/INQUIRE/pull/8",
+      "state": "open",
+      "opened": "2026-11-15"
+    },
+    {
+      "repo": "OSU-NLP-Group/HippoRAG",
+      "number": 199,
+      "title": "Clarify status of released MuSiQue OpenIE results",
+      "url": "https://github.com/OSU-NLP-Group/HippoRAG/pull/199",
+      "state": "open",
+      "opened": "2026-11-14"
+    },
+    {
+      "repo": "kastle-lab/kastle-drawbridge",
+      "number": 66,
+      "title": "Add GraphRAG learning path (#55)",
+      "url": "https://github.com/kastle-lab/kastle-drawbridge/pull/66",
+      "state": "open",
+      "opened": "2026-11-25"
+    },
+    {
+      "repo": "ulab-uiuc/LLMRouter",
+      "number": 208,
+      "title": "Add incremental update to kNN, MLP, MF and Elo trainers",
+      "url": "https://github.com/ulab-uiuc/LLMRouter/pull/208",
+      "state": "open",
+      "opened": "2026-11-29"
+    },
+    {
+      "repo": "ulab-uiuc/LLMRouter",
+      "number": 209,
+      "title": "Add drift-stream evaluation with tracker and reward-regression baselines",
+      "url": "https://github.com/ulab-uiuc/LLMRouter/pull/209",
+      "state": "open",
+      "opened": "2026-11-29"
+    },
+    {
+      "repo": "embeddings-benchmark/mteb",
+      "number": 6029,
+      "title": "Add TATQARetrieval and Apple10KRetrieval (FinMTEB finance retrieval)",
+      "url": "https://github.com/embeddings-benchmark/mteb/pull/6029",
+      "state": "open",
+      "opened": "2026-11-29"
+    },
+    {
+      "repo": "embeddings-benchmark/mteb",
+      "number": 6030,
+      "title": "Add FINDsum STS task (from FinMTEB)",
+      "url": "https://github.com/embeddings-benchmark/mteb/pull/6030",
+      "state": "open",
+      "opened": "2026-11-29"
+    },
+    {
+      "repo": "embeddings-benchmark/mteb",
+      "number": 6031,
+      "title": "Add PiiClustering and MInDS14EnClustering (from FinMTEB)",
+      "url": "https://github.com/embeddings-benchmark/mteb/pull/6031",
+      "state": "open",
+      "opened": "2026-11-29"
+    },
+    {
+      "repo": "embeddings-benchmark/mteb",
+      "number": 6032,
+      "title": "Add FinanceArxivS2SClustering and FinanceArxivP2PClustering (from FinMTEB)",
+      "url": "https://github.com/embeddings-benchmark/mteb/pull/6032",
+      "state": "open",
+      "opened": "2026-11-29"
+    }
+  ]
+}

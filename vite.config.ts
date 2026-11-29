@@ -1,18 +1,13 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-
 export default defineConfig({
-  plugins: [react()],
-  build: {
-    target: 'es2020',
-    chunkSizeWarningLimit: 1500,
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('three') || id.includes('@react-three')) return 'three-vendor'
-          if (id.includes('framer-motion')) return 'framer-vendor'
-        },
-      },
+  plugins: [react(), {
+    name: 'evidence-metadata',
+    transformIndexHtml(html) {
+      const evidence = JSON.parse(readFileSync(new URL('./src/data/evidence.json', import.meta.url), 'utf8'))
+      return html.replaceAll('%MERGED_COUNT%', String(evidence.merged.count)).replaceAll('%MERGED_REPOS%', String(evidence.merged.repoCount))
     },
-  },
+  }],
+  build: { target: 'es2020' },
 })

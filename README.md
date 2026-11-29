@@ -12,9 +12,8 @@ reinforcement learning, with links to the code behind each project.
 
 ## Stack
 
-- **React 18 + TypeScript + Vite**
-- **Framer Motion** + Lenis smooth scroll, `three.js` hero scene (deferred to idle)
-- CSS Modules, design tokens, dark canvas with critical inline CSS for fast LCP
+- **React 19 + TypeScript + Vite**, CSS Modules and design tokens with light and dark themes
+- No WebGL or animation libraries. Reveals and the gateway simulation use CSS and plain React, and all motion respects `prefers-reduced-motion`
 - Deployed on **Vercel** — auto-deploys from `main`
 
 ## Quickstart
@@ -22,18 +21,33 @@ reinforcement learning, with links to the code behind each project.
 ```bash
 npm ci           # reproducible install from package-lock.json
 npm run dev      # local dev server
-npm run build    # type-check + production build to dist/
+npm run evidence # fetch the evidence data (also runs before every build)
+npm run build    # evidence + type-check + production build to dist/
+npm test         # unit tests
 npm run preview  # serve the production build
 ```
 
+## Evidence data
+
+`scripts/build-evidence.mjs` runs before every build and writes `src/data/evidence.json` from public APIs:
+
+- merged pull requests outside `shaikn6/*` from the GitHub search API, with a hand-kept code or docs label in `src/data/content.json`
+- the state of the open pull requests to research repositories
+- the runtime status of the eight Hugging Face Spaces
+- the count of public, non-fork repositories
+
+The build stops with a non-zero exit when an API call fails, when GitHub returns no merged pull requests, or when
+the count is lower than the committed snapshot `src/data/evidence.snapshot.json`. `ALLOW_STALE=1` builds from the
+snapshot instead and marks the page as stale. Refresh the snapshot on purpose with
+`node scripts/build-evidence.mjs --update-snapshot`. A `GITHUB_TOKEN` or `GH_TOKEN` in the environment raises the
+GitHub rate limit. It is read only by the script and never reaches the page bundle.
+
 ## Content
 
-All site copy lives in the component files under `src/components/` — `Hero`,
-`Manifesto`, `Marquee`, `Metrics`, `Experience`, `Projects`, `Research`, `Skills`,
-`Education`, `Contact`. Headline numbers are in `Metrics`, project stats in
-`Projects`, and findings, papers and merged pull requests in `Research`. The
-search and social preview text is in `index.html`. Edit those directly; there
-is no CMS.
+Site copy lives in the components under `src/components/`. Static facts (advisories, lab results, papers) are in
+`src/data/content.json`, project cards in `src/data/projects.ts`, and the honest-results pairs in
+`src/data/profile/results.json`. The search and social preview text is in `index.html`, and its pull request
+counts are filled in from the evidence data at build time.
 
 ## Contact details
 

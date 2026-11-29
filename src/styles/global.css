@@ -38,8 +38,7 @@ body {
 .glass-hover { transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur); }
 .glass-hover:hover { transform: translateY(-6px); border-color: var(--color-accent); background: var(--color-surface2); }
 
-/* ── GSAP reveal base (JS animates to visible) ── */
-.reveal { opacity: 0; transform: translateY(40px); will-change: opacity, transform; }
+
 
 /* ── Custom cursor ── */
 @media (hover: hover) and (pointer: fine) {
@@ -69,17 +68,9 @@ body {
   transition: height 80ms linear;
 }
 
-/* Apple is clean — no grain/grid textures */
-.bg-grain { display: none; }
-
-/* Faint grid overlay */
-.bg-grid { display: none; }
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
 
@@ -87,15 +78,11 @@ body {
 html { scroll-padding-top: 84px; }
 
 ::selection {
-  background: rgba(200, 176, 138, 0.25);
-  color: #f0ece4;
+  background: var(--accent-wash);
+  color: var(--color-ink);
 }
 
-:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
-  border-radius: 8px;
-}
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 
 a, button { -webkit-tap-highlight-color: transparent; }
 
@@ -115,3 +102,8 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 .link-underline:hover::after,
 .link-underline:focus-visible::after { transform: scaleX(1); }
+
+button, input, select { font: inherit; }
+[hidden] { display: none !important; }
+main, section, article { min-width: 0; }
+section { overflow-wrap: anywhere; }
