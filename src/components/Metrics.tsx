@@ -32,6 +32,30 @@ const METRICS = [
       </>
     ),
   },
+  {
+    num: '150/801', lbl: 'IEEE Big Data Benchmark · Top 19%',
+    icon: (
+      <path d="M12 3v18M5 21h14M8 11v7M16 8v10" strokeLinecap="round" strokeLinejoin="round" />
+    ),
+  },
+  {
+    num: '30', lbl: 'Public Kaggle Datasets',
+    icon: (
+      <>
+        <rect x="4" y="5" width="16" height="14" rx="2" />
+        <path d="M4 10h16" strokeLinecap="round" />
+      </>
+    ),
+  },
+  {
+    num: '7', lbl: 'Published Hugging Face Models',
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="3" />
+      </>
+    ),
+  },
 ]
 
 export default function Metrics() {

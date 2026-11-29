@@ -38,6 +38,7 @@ const EXPERIENCE = [
       'Policy research cut from about two hours to under 20 minutes per question: built a RAG system over 500+ internal policy and regulatory documents (LangChain, vector search, Claude).',
       'Sub-200 ms p99: fine-tuned a 14-class BERT intent classifier that fixed support-request misrouting, served on FastAPI.',
       'Approval rates kept within risk thresholds: built the first-pass consumer-loan underwriting model (XGBoost on SageMaker) as the first dedicated ML engineer.',
+      'BSA/AML (Verafin) and KYC risk scoring, plus real-time payment decisioning over RTP and FedNow, with cost-sensitive thresholds on transaction signals.',
       'Weekly automated retraining replaced a manual multi-hour cycle: an Airflow pipeline with rolling-window retraining, holdout evaluation and AUC / precision / calibration promotion gates.',
       'Data drift caught before it reached credit decisions: SageMaker Model Monitor with custom baselines.',
     ],
@@ -58,7 +59,7 @@ const EXPERIENCE = [
     current: false,
     etype: 'Internship',
     role: 'Python Intern',
-    company: 'Technology company',
+    company: 'Uber',
     bullets: [
       'A weekly manual ETL job automated with Python and pandas, with rolling-baseline anomaly detection; earned a return-internship offer.',
     ],
