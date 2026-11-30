@@ -5,7 +5,6 @@ import type { Challenge } from '../../api/_puzzle.js'
 
 const SECRET = 'test-secret-not-used-anywhere-else'
 const EMAIL = 'person@example.test'
-const PHONE = '+1 (555) 010-0100'
 
 // What a person does: pick the tiles that belong to the prompted category.
 function solve({ prompt, tiles }: Pick<Challenge, 'prompt' | 'tiles'>): number[] {
@@ -75,16 +74,15 @@ describe('/api/contact', () => {
   beforeEach(() => {
     process.env.PUZZLE_SECRET = SECRET
     process.env.CONTACT_EMAIL = EMAIL
-    process.env.CONTACT_PHONE = PHONE
   })
 
-  it('GET returns a challenge that does not contain the answer, the secret or the contact details', async () => {
+  it('GET returns a challenge that does not contain the answer, the secret or the contact email', async () => {
     const res = await GET()
     const text = await res.text()
     expect(res.status).toBe(200)
     expect(res.headers.get('cache-control')).toBe('no-store')
     expect(Object.keys(JSON.parse(text)).sort()).toEqual(['exp', 'nonce', 'prompt', 'sig', 'tiles'])
-    for (const secretValue of [SECRET, EMAIL, PHONE]) expect(text).not.toContain(secretValue)
+    for (const secretValue of [SECRET, EMAIL]) expect(text).not.toContain(secretValue)
   })
 
   it('POST with the correct selection returns the details; a wrong one returns none', async () => {
@@ -93,13 +91,12 @@ describe('/api/contact', () => {
 
     const ok = await post({ ...base, selection: solve(challenge) })
     expect(ok.status).toBe(200)
-    expect(await ok.json()).toEqual({ email: EMAIL, phone: PHONE })
+    expect(await ok.json()).toEqual({ email: EMAIL })
 
     const wrong = await post({ ...base, selection: [] })
     const wrongText = await wrong.text()
     expect(wrong.status).toBe(400)
     expect(wrongText).not.toContain(EMAIL)
-    expect(wrongText).not.toContain(PHONE)
   })
 
   it('POST rejects invalid JSON', async () => {
@@ -108,7 +105,7 @@ describe('/api/contact', () => {
   })
 
   it('answers 503 to both methods, and issues no puzzle, while any setting is missing', async () => {
-    for (const key of ['PUZZLE_SECRET', 'CONTACT_EMAIL', 'CONTACT_PHONE']) {
+    for (const key of ['PUZZLE_SECRET', 'CONTACT_EMAIL']) {
       const value = process.env[key]
       delete process.env[key]
       expect((await GET()).status).toBe(503)

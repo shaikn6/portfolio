@@ -1,7 +1,7 @@
 import { checkSelection, createChallenge } from './_puzzle.js'
 
 // GET issues a puzzle. POST returns the contact details only for a correct answer.
-// The details live in Vercel environment variables (CONTACT_EMAIL, CONTACT_PHONE), never in the repository or the page bundle.
+// The email lives in a Vercel environment variable (CONTACT_EMAIL), never in the repository or the page bundle.
 
 function json(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -10,7 +10,7 @@ function json(data: unknown, status = 200): Response {
   })
 }
 
-// All three settings or none: without them there is nothing to protect, so no puzzle is issued either.
+// Both settings or none: without them there is nothing to protect, so no puzzle is issued either.
 function settings() {
   const { PUZZLE_SECRET: secret, CONTACT_EMAIL: email } = process.env
   return secret && email ? { secret, email } : null
