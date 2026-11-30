@@ -7,3 +7,4 @@ updates:
     groups:
       npm:
         patterns: ["*"]
+    open-pull-requests-limit: 0
