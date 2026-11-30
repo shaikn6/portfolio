@@ -65,10 +65,12 @@ const EXPERIENCE = [
     period: 'Jan 2019 – Oct 2019',
     current: false,
     role: 'Python Intern',
-    company: 'Uber',
-    stack: ['Python', 'pandas', 'SQL'],
+    company: 'Uber · Hyderabad, India',
+    stack: ['Python', 'pandas', 'SQL', 'Vertica'],
     bullets: [
-      { lead: 'Automated a 4-hour weekly ETL', rest: 'rebuilt a manual reporting job in Python and pandas with rolling-baseline anomaly detection, earning a return-internship offer.' },
+      { lead: 'Two rotations, city-operations team', rest: 'rotated across reporting and data engineering on Uber’s city-operations team.' },
+      { lead: 'SQL & Vertica reporting', rest: 'built driver-utilization, trip-completion and surge-pricing reporting.' },
+      { lead: 'Automated a 4-hour weekly ETL', rest: 'into a scheduled Python/pandas job with rolling-7-day-baseline anomaly detection — earned a return-internship offer.' },
     ],
   },
 ]
