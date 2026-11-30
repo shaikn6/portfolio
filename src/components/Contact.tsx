@@ -12,14 +12,7 @@ interface Challenge {
 
 interface Details {
   email: string
-  phone: string
 }
-
-const PROFILES = [
-  { icon: 'in', label: 'LinkedIn', href: 'https://www.linkedin.com/in/nagizaazshaik' },
-  { icon: '⌥', label: 'GitHub', href: 'https://github.com/shaikn6' },
-  { icon: '🤗', label: 'Hugging Face', href: 'https://huggingface.co/9mark9' },
-]
 
 export default function Contact() {
   const [challenge, setChallenge] = useState<Challenge | null>(null)
@@ -67,12 +60,6 @@ export default function Contact() {
     }
   }
 
-  const profileLinks = PROFILES.map(({ icon, label, href }) => (
-    <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={styles.link}>
-      <span>{icon}</span> {label}
-    </a>
-  ))
-
   const toggle = (index: number) =>
     setPicked((current) => (current.includes(index) ? current.filter((i) => i !== index) : [...current, index]))
 
@@ -90,20 +77,13 @@ export default function Contact() {
                 <a href={`mailto:${details.email}`} className={styles.link}>
                   <span>✉</span> {details.email}
                 </a>
-                <a href={`tel:${details.phone.replace(/[^\d+]/g, '')}`} className={styles.link}>
-                  <span>☎</span> {details.phone}
-                </a>
-                {profileLinks}
               </div>
             ) : unavailable ? (
-              <>
-                <p className={styles.captchaErr}>Email and phone are not available right now. Find me here:</p>
-                <div className={styles.links}>{profileLinks}</div>
-              </>
+              <p className={styles.captchaErr}>My email isn't available right now — my links are in the sidebar.</p>
             ) : (
               <div className={styles.captchaWrap}>
                 <div className={styles.captchaBox}>
-                  <p className={styles.captchaLabel}>Verify you're human to see my email, phone and links</p>
+                  <p className={styles.captchaLabel}>Verify you're human to see my email</p>
                   {challenge ? (
                     <>
                       <p className={styles.captchaQ}>{challenge.prompt}</p>
