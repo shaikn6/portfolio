@@ -94,6 +94,13 @@
       "finding": "The session signing secret fell back to a committed default. This is a different project from my own llm-gateway",
       "severity": "High",
       "published": "2026-11-10"
+    },
+    {
+      "project": "chunxiaoxx/nautilus-compass",
+      "url": "https://github.com/chunxiaoxx/nautilus-compass/security/advisories/GHSA-5f3j-px8j-54xj",
+      "finding": "Unauthenticated cross-project memory disclosure and a path escape in the nautilus-compass v14 HTTP API.",
+      "severity": "High",
+      "published": "2026-11-30"
     }
   ],
   "damie": {
