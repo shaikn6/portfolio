@@ -12,8 +12,8 @@ function json(data: unknown, status = 200): Response {
 
 // All three settings or none: without them there is nothing to protect, so no puzzle is issued either.
 function settings() {
-  const { PUZZLE_SECRET: secret, CONTACT_EMAIL: email, CONTACT_PHONE: phone } = process.env
-  return secret && email && phone ? { secret, email, phone } : null
+  const { PUZZLE_SECRET: secret, CONTACT_EMAIL: email } = process.env
+  return secret && email ? { secret, email } : null
 }
 
 export function GET(): Response {
@@ -33,5 +33,5 @@ export async function POST(request: Request): Promise<Response> {
     return json({ error: 'bad request' }, 400)
   }
   if (!checkSelection(config.secret, body)) return json({ error: 'incorrect' }, 400)
-  return json({ email: config.email, phone: config.phone })
+  return json({ email: config.email })
 }

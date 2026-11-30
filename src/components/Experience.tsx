@@ -6,7 +6,7 @@ const EXPERIENCE = [
   {
     period: 'Aug 2026 – Present',
     current: true,
-    etype: 'Research',
+    etype: '',
     role: 'Doctoral Researcher, Applied AI',
     company: 'Belhaven University',
     bullets: [
@@ -46,7 +46,7 @@ const EXPERIENCE = [
   {
     period: 'Jul 2020 – Jun 2023',
     current: false,
-    etype: 'Full-time',
+    etype: '',
     role: 'Senior Data Engineer',
     company: 'Cognizant · Financial-services client',
     bullets: [
