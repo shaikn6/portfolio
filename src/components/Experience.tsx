@@ -1,67 +1,68 @@
 import ScrollReveal from './ScrollReveal'
 import styles from './Experience.module.css'
 
-// Results lead each line, with employers named.
+// Each bullet leads with the outcome (styled), then the how. A short stack row
+// per role makes the tooling scannable at a glance. Employers are named; no
+// employer-internal volumes, percentages only.
 const EXPERIENCE = [
   {
     period: 'Aug 2026 – Present',
     current: true,
-    etype: '',
     role: 'Doctoral Researcher, Applied AI',
     company: 'Belhaven University',
+    stack: ['LLM security', 'Adversarial robustness', 'LoRA', 'vLLM', 'LlamaIndex'],
     bullets: [
-      'Reported a sandbox bypass in an AI-agent code executor through a GitHub security advisory with reporter credit. A downstream project, femto/minion, adopted the fix',
-      'Released guard-gap-detector, a read-only static checker that reproduces the finding on a synthetic corpus without third-party code or an exploit',
-      'Measure how planted text moves small financial sentiment models across five markets',
+      { lead: 'Security advisory + reporter credit', rest: 'reported a sandbox bypass in an AI-agent code executor; a downstream project, femto/minion, adopted the fix.' },
+      { lead: 'Shipped guard-gap-detector', rest: 'a read-only static checker that reproduces the finding on a synthetic corpus — no third-party code, no exploit.' },
+      { lead: 'Five-market robustness study', rest: 'measuring how planted text moves small financial-sentiment models.' },
     ],
   },
   {
     period: 'Jul 2025 – Jun 2026',
     current: false,
-    etype: '',
     role: 'ML Platform Engineer',
     company: 'Wright-Patt Credit Union · Fairborn, OH',
+    stack: ['AWS SageMaker', 'MLflow', 'Terraform', 'ArgoCD', 'Claude', 'RAGAS'],
     bullets: [
-      'Deployment failures down 85% in 60 days: founded the AWS ML platform (SageMaker endpoints and Pipelines, MLflow registry with gated promotion and automated rollback, per-environment VPC isolation).',
-      'One governed path for the IT team to ship GenAI features: built the internal GenAI gateway (Claude, OpenAI, Ollama) with evaluation guardrails, cost controls and RAGAS grounding checks.',
-      'Two regulatory audits passed with zero findings: owned ML data security (AES-256 at rest and in transit, least-privilege IAM, audit logging), with the infrastructure in Terraform and GitOps on ArgoCD.',
-      'Mentored engineers into ML and platform ownership through weekly architecture and code reviews.',
+      { lead: '85% fewer deployment failures', rest: 'in 60 days — founded the AWS ML platform: SageMaker endpoints & Pipelines, an MLflow registry with gated promotion and automated rollback, per-environment VPC isolation.' },
+      { lead: 'One governed path to ship GenAI', rest: 'built the internal multi-provider gateway (Claude, OpenAI, Ollama) with evaluation guardrails, cost controls and RAGAS grounding checks.' },
+      { lead: '2 NCUA audits, zero findings', rest: 'owned ML data security — AES-256, least-privilege IAM, audit logging — all as code in Terraform and ArgoCD.' },
+      { lead: 'Grew the team', rest: 'mentored engineers into ML and platform ownership through weekly architecture and code reviews.' },
     ],
   },
   {
     period: 'Jul 2024 – Jun 2025',
     current: false,
-    etype: '',
     role: 'Machine Learning Engineer',
     company: 'Day Air Credit Union · Kettering, OH',
+    stack: ['LangChain', 'BERT', 'XGBoost', 'Airflow', 'SageMaker', 'FastAPI'],
     bullets: [
-      'Policy research cut from about two hours to under 20 minutes per question: built a RAG system over 500+ internal policy and regulatory documents (LangChain, vector search, Claude).',
-      'Sub-200 ms p99: fine-tuned a 14-class BERT intent classifier that fixed support-request misrouting, served on FastAPI.',
-      'Approval rates kept within risk thresholds: built the first-pass consumer-loan underwriting model (XGBoost on SageMaker) as the first dedicated ML engineer.',
-      'BSA/AML (Verafin) and KYC risk scoring, plus real-time payment decisioning over RTP and FedNow, with cost-sensitive thresholds on transaction signals.',
-      'Weekly automated retraining replaced a manual multi-hour cycle: an Airflow pipeline with rolling-window retraining, holdout evaluation and AUC / precision / calibration promotion gates.',
-      'Data drift caught before it reached credit decisions: SageMaker Model Monitor with custom baselines.',
+      { lead: 'Two hours → under 20 minutes', rest: 'per policy question — a RAG system over 500+ internal policy and regulatory documents (LangChain, vector search, Claude).' },
+      { lead: 'Sub-200 ms p99', rest: 'a 14-class BERT intent classifier that fixed support-request misrouting, served on FastAPI.' },
+      { lead: 'First-pass loan underwriting', rest: 'built the consumer-loan model (XGBoost on SageMaker) as the first dedicated ML engineer, keeping approvals within risk thresholds.' },
+      { lead: 'BSA/AML, KYC & real-time payments', rest: 'risk scoring on Verafin plus RTP/FedNow decisioning with cost-sensitive thresholds on transaction signals.' },
+      { lead: 'Automated weekly retraining', rest: 'an Airflow pipeline with rolling-window retraining, holdout evaluation and AUC/precision/calibration gates; SageMaker Model Monitor caught drift before it reached credit decisions.' },
     ],
   },
   {
     period: 'Jul 2020 – Jun 2023',
     current: false,
-    etype: '',
     role: 'Senior Data Engineer',
     company: 'Cognizant · Financial-services client',
+    stack: ['Oracle', 'Redshift', 'Airflow', 'SQL Server', 'Kafka'],
     bullets: [
-      'Query runtime down 60%: led an Oracle 11g to Amazon Redshift migration, rebuilding stored procedures as Airflow DAGs.',
-      'A silent upstream corruption in financial reports caught: built production ETL/ELT pipelines with multi-stage validation; promoted from Associate to Senior.',
+      { lead: '60% faster queries', rest: 'led an Oracle 11g → Amazon Redshift migration across five business units, rebuilding stored procedures as Airflow DAGs.' },
+      { lead: 'Caught 3 months of silent data corruption', rest: 'production ETL/ELT with multi-stage validation; promoted from Associate to Senior.' },
     ],
   },
   {
     period: 'Jan 2019 – Oct 2019',
     current: false,
-    etype: '',
     role: 'Python Intern',
     company: 'Uber',
+    stack: ['Python', 'pandas'],
     bullets: [
-      'A weekly manual ETL job automated with Python and pandas, with rolling-baseline anomaly detection; earned a return-internship offer.',
+      { lead: 'Automated a weekly ETL', rest: 'with Python and pandas plus rolling-baseline anomaly detection; earned a return-internship offer.' },
     ],
   },
 ]
@@ -89,10 +90,15 @@ export default function Experience() {
                   )}
                 </div>
                 <div>
-                  <div className={styles.role}>{exp.role}{exp.etype && <span className={styles.etype}> · {exp.etype}</span>}</div>
+                  <div className={styles.role}>{exp.role}</div>
                   <div className={styles.company}>{exp.company}</div>
+                  <div className={styles.stack}>
+                    {exp.stack.map(s => <span key={s} className={styles.chip}>{s}</span>)}
+                  </div>
                   <ul className={styles.bullets}>
-                    {exp.bullets.map(b => <li key={b}>{b}</li>)}
+                    {exp.bullets.map(b => (
+                      <li key={b.lead}><span className={styles.metric}>{b.lead}</span> — {b.rest}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
