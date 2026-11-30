@@ -62,15 +62,27 @@ const EXPERIENCE = [
     ],
   },
   {
-    period: 'Jan 2019 – Oct 2019',
+    period: 'Aug 2019 – Dec 2019',
+    current: false,
+    role: 'SQL Intern',
+    company: 'Uber · Hyderabad, India',
+    stack: ['SQL', 'Vertica', 'Reporting'],
+    bullets: [
+      { lead: 'SQL & Vertica reporting', rest: 'built driver-utilization, trip-completion and surge-pricing reports for the city-operations team.' },
+      { lead: 'Query fundamentals', rest: 'learned joins, aggregations and window functions over large operational tables, plus the basics of indexing and query tuning.' },
+      { lead: 'Checks before reports shipped', rest: 'added validation queries to flag gaps and duplicates in source tables.' },
+    ],
+  },
+  {
+    period: 'Jan 2019 – Apr 2019',
     current: false,
     role: 'Python Intern',
     company: 'Uber · Hyderabad, India',
-    stack: ['Python', 'pandas', 'SQL', 'Vertica'],
+    stack: ['Python', 'pandas', 'SQL'],
     bullets: [
-      { lead: 'Two rotations, city-operations team', rest: 'rotated across reporting and data engineering on Uber’s city-operations team.' },
-      { lead: 'SQL & Vertica reporting', rest: 'built driver-utilization, trip-completion and surge-pricing reporting.' },
-      { lead: 'Automated a 4-hour weekly ETL', rest: 'into a scheduled Python/pandas job with rolling-7-day-baseline anomaly detection — earned a return-internship offer.' },
+      { lead: 'First hands-on data engineering', rest: 'my first role — learned pipeline scheduling, version control and code review while supporting the city-operations team.' },
+      { lead: 'Automated a 4-hour weekly ETL', rest: 'rebuilt a manual reporting job as a scheduled Python/pandas job with rolling-7-day-baseline anomaly detection — earned a return-internship offer.' },
+      { lead: 'Reusable reporting scripts', rest: 'wrote small parameterized Python utilities the team reused for recurring driver and trip metrics.' },
     ],
   },
 ]
