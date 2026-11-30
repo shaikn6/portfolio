@@ -10,7 +10,7 @@ const EXPERIENCE = [
     period: 'Aug 2026 – Present',
     current: true,
     role: 'Doctoral Researcher, Applied AI',
-    company: 'Belhaven University',
+    company: 'Belhaven University · Jackson, MS',
     stack: ['LLM security', 'Adversarial robustness', 'LoRA / PEFT', 'vLLM', 'LlamaIndex', 'CUDA'],
     bullets: [
       { lead: 'Disclosed a sandbox bypass, reporter credit', rest: 'found and reported a sandbox-restriction bypass in the code executor of a widely used AI-agent framework through a GitHub security advisory, traced the copied pattern into 25 open-source projects, and released guard-gap-detector — a read-only static checker that reproduces the finding on a synthetic corpus.' },
@@ -51,7 +51,7 @@ const EXPERIENCE = [
     period: 'Jul 2020 – Jun 2023',
     current: false,
     role: 'Senior Data Engineer',
-    company: 'Cognizant · Financial-services client',
+    company: 'Cognizant · Hyderabad, India',
     stack: ['Oracle', 'Redshift', 'Airflow', 'SQL Server', 'Kafka', 'Azure Data Factory', 'Databricks'],
     bullets: [
       { lead: '60% faster queries', rest: 'led an Oracle 11g to Amazon Redshift migration across five business units, rebuilding 20+ stored procedures as Airflow DAGs.' },
