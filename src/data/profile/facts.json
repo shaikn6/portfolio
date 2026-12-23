@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-29",
+  "checked": "2026-12-23",
   "tiles": [
     {"key": "prs", "label": "merged upstream pull requests", "live": true},
     {"key": "advisories", "label": "published security advisories with reporter credit", "value": "5", "source": "femto/minion, evalidate, Zipstack/unstract, theopenco/llmgateway, chunxiaoxx/nautilus-compass"},

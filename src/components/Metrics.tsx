@@ -48,7 +48,7 @@ const METRICS = [
     ),
   },
   {
-    num: '7', lbl: 'Published Hugging Face Models',
+    num: '6', lbl: 'Published Hugging Face Models',
     icon: (
       <>
         <circle cx="12" cy="12" r="8" />
