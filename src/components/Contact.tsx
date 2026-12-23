@@ -20,6 +20,17 @@ export default function Contact() {
   const [message, setMessage] = useState('')
   const [details, setDetails] = useState<Details | null>(null)
   const [unavailable, setUnavailable] = useState(false)
+  const [copied, setCopied] = useState(false)
+
+  const copy = async (email: string) => {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // clipboard blocked: the mailto link still works
+    }
+  }
 
   // The server issues the puzzle and checks the answer; the details are never part of this page.
   const load = async (note = '') => {
@@ -72,11 +83,18 @@ export default function Contact() {
             <h2 className={styles.heading}>Let's build something.</h2>
             <p className={styles.sub}>Generative AI / LLM Engineer · Agentic AI · FinTech</p>
 
+            <div className={styles.availability}>
+              <span className={styles.dot} /> Open to Generative AI / LLM Engineering roles
+            </div>
+
             {details ? (
               <div className={styles.links}>
                 <a href={`mailto:${details.email}`} className={styles.link}>
                   <span>✉</span> {details.email}
                 </a>
+                <button type="button" className={styles.link} onClick={() => copy(details.email)}>
+                  <span>{copied ? '✓' : '⧉'}</span> {copied ? 'Copied' : 'Copy'}
+                </button>
               </div>
             ) : unavailable ? (
               <p className={styles.captchaErr}>My email isn't available right now — my links are in the sidebar.</p>
